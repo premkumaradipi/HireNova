@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a job | HireNova</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="brand" href="{% url 'admin_home' %}"><span class="brand-mark">HN</span>HireNova</a>
+        <div class="nav-links"><a class="button small secondary" href="{% url 'show_job' %}">All jobs</a></div>
+    </nav>
+    <main class="page-shell">
+        <header class="page-header">
+            <div><p style="margin:0 0 6px;color:var(--accent);font-weight:700;">New opportunity</p><h1>Post a job</h1><p>Publish a clear, complete listing for candidates.</p></div>
+        </header>
+        <div class="card"><div class="card-body">
+            <form action="{% url 'add_job' %}" method="post">
+                {% csrf_token %}
+                <div class="form-grid">
+                    <div><label for="job_title">Job title *</label><input id="job_title" name="job_title" placeholder="Senior Python Developer" required></div>
+                    <div><label for="company_name">Company name *</label><input id="company_name" name="company_name" placeholder="Company name" required></div>
+                    <div><label for="job_role">Job role *</label><input id="job_role" name="job_role" placeholder="Backend Developer" required></div>
+                    <div><label for="employement_type">Employment type *</label><select id="employement_type" name="employement_type" required><option value="FULL-TIME">Full-time</option><option value="PART-TIME">Part-time</option><option value="INTERNSHIP">Internship</option><option value="CONTRACT">Contract</option></select></div>
+                    <div><label for="experienced_required">Experience required *</label><input id="experienced_required" name="experienced_required" placeholder="2+ years" required></div>
+                    <div><label for="job_location">Job location *</label><input id="job_location" name="job_location" placeholder="Bangalore or Remote" required></div>
+                    <div><label for="salary">Salary package *</label><input id="salary" name="salary" placeholder="₹5–8 LPA" required></div>
+                    <div><label for="no_of_openings">Number of openings *</label><input id="no_of_openings" name="no_of_openings" type="number" min="1" required></div>
+                    <div><label for="application_deadline">Application deadline *</label><input id="application_deadline" name="application_deadline" type="date" required></div>
+                    <div><label for="job_status">Job status</label><select id="job_status" name="job_status"><option value="ACTIVE">Active</option><option value="INACTIVE">Inactive</option></select></div>
+                    <div class="form-group-full"><label for="required_skills">Required skills *</label><input id="required_skills" name="required_skills" placeholder="Python, Django, REST APIs" required></div>
+                    <div><label for="apply_link">Apply link</label><input id="apply_link" name="apply_link" type="url" placeholder="https://company.com/careers"></div>
+                    <div><label for="company_logo">Company logo URL</label><input id="company_logo" name="company_logo" type="url" placeholder="https://company.com/logo.png"></div>
+                    <div class="form-group-full"><label for="job_description">Job description *</label><textarea id="job_description" name="job_description" placeholder="Describe responsibilities, qualifications, and benefits..." required></textarea></div>
+                </div>
+                <div class="form-actions"><a class="button secondary" href="{% url 'admin_home' %}">Cancel</a><button type="submit">Publish job</button></div>
+            </form>
+        </div></div>
+    </main>
+</body>
+</html>

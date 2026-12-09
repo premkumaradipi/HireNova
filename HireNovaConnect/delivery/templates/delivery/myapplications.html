@@ -1,0 +1,42 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HireNova | My Applications</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body style="background-color:#E6E0F8;">
+
+    <h2>My Applications</h2>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <tr>
+            <th>S.No</th>
+            <th>Job Title</th>
+            <th>Qualification</th>
+            <th>Experience</th>
+            <th>Applied Date</th>
+            <th>Application Status</th>
+        </tr>
+
+        {% for application in applications %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ application.job.job_title }}</td>
+            <td>{{ application.qualification }}</td>
+            <td>{{ application.experience }}</td>
+            <td>{{ application.applied_at }}</td>
+            <td>{{ application.get_status_display }}</td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="6">You haven't applied for any jobs yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

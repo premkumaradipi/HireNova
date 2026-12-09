@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {% load static %}
+    <title>Apply for Job</title>
+    <link rel="stylesheet" href="{% static 'css/apply_job.css' %}">
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <div class="application-card">
+
+        <div class="header">
+            <h1>Job Application</h1>
+            <p>Complete the form below to apply for this opportunity.</p>
+        </div>
+
+        <div class="job-details">
+            <h2>{{ job.job_title }}</h2>
+            <p>Job ID: {{ job.id }}</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <h3>Personal Information</h3>
+
+            <label>Full Name *</label>
+            <input type="text" name="full_name"
+                   value="{{ customer.username }}"
+                   placeholder="Enter your full name" required>
+
+            <label>Email Address *</label>
+            <input type="email" name="email"
+                   value="{{ customer.email }}"
+                   placeholder="Enter your email" required>
+
+            <label>Mobile Number *</label>
+            <input type="text" name="mobile"
+                   value="{{ customer.mobile }}"
+                   placeholder="Enter your mobile number" required>
+
+            <h3>Educational Information</h3>
+
+            <label>Highest Qualification *</label>
+            <input type="text" name="qualification"
+                   placeholder="Example: B.Tech Computer Science"
+                   required>
+
+            <label>Experience</label>
+            <input type="text" name="experience"
+                   placeholder="Example: Fresher / 1 Year">
+
+            <h3>Additional Information</h3>
+
+            <label>Cover Letter</label>
+            <textarea name="cover_letter"
+                      rows="5"
+                      placeholder="Tell us why you are suitable for this job"></textarea>
+
+            <button type="submit">Submit Application</button>
+
+            <a href="{% url 'applied_jobs' %}" class="back-link">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

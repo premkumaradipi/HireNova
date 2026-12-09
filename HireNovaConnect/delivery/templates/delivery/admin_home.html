@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin dashboard | HireNova</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="brand" href="{% url 'admin_home' %}"><span class="brand-mark">HN</span>HireNova</a>
+        <div class="nav-links">
+            <a class="button small secondary" href="{% url 'open_add_job' %}"><span>+</span><span class="nav-label">Post job</span></a>
+            <a class="button small secondary" href="{% url 'signout' %}"><span class="nav-label">Sign out</span></a>
+        </div>
+    </nav>
+    <main class="page-shell">
+        <header class="page-header">
+            <div>
+                <p style="margin:0 0 6px;color:var(--accent);font-weight:700;">Administration</p>
+                <h1>Hiring dashboard</h1>
+                <p>Manage your hiring activity and job notifications.</p>
+            </div>
+        </header>
+        <section class="dashboard-grid">
+            <a class="card dashboard-card" href="{% url 'open_add_job' %}">
+                <span class="dashboard-icon">+</span>
+                <div><h2>Post a new job</h2><p>Create a new job opportunity for candidates.</p></div>
+            </a>
+            <a class="card dashboard-card" href="{% url 'show_job' %}">
+                <span class="dashboard-icon">≡</span>
+                <div><h2>Manage jobs</h2><p>Review, update, filter, and remove postings.</p></div>
+            </a>
+            <a class="card dashboard-card" href="{% url 'signout' %}">
+                <span class="dashboard-icon">→</span>
+                <div><h2>Sign out</h2><p>Securely end your current session.</p></div>
+            </a>
+        </section>
+    </main>
+</body>
+</html>

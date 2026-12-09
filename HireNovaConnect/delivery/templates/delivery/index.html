@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireNova | Find your next opportunity</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <main class="landing">
+        <section class="landing-main">
+            <a class="brand" href="{% url 'home' %}"><span class="brand-mark">HN</span>HireNova</a>
+            <h1>Move your career forward.</h1>
+            <p>Discover relevant opportunities, connect with employers, and take the next confident step in your professional journey.</p>
+        </section>
+        <section class="landing-panel">
+            <div class="landing-actions">
+                <h2>Welcome to HireNova</h2>
+                <p style="color:var(--muted); margin-bottom:14px;">Sign in to continue or create a candidate account.</p>
+                <a class="button" href="{% url 'open_signin' %}">Sign in</a>
+                <a class="button secondary" href="{% url 'open_signup' %}">Create account</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

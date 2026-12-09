@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HireNova | Job Details</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        body {
+            background-color: #E6E0F8;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 25px;
+            color: #333;
+        }
+
+        /* TOP NAVIGATION */
+
+        .nav-bar {
+            background-color: white;
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            background-color: #8055B8;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            background-color: #5B3A8A;
+        }
+
+        .nav-links .logout {
+            background-color: #dc2626;
+        }
+
+        .nav-links .logout:hover {
+            background-color: #b91c1c;
+        }
+        .welcome h2 {
+            color: #5B3A8A;
+            margin: 0 0 7px 0;
+        }
+        /* JOB ACTIONS */
+
+.job-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+    align-items: flex-start;
+}
+
+/* APPLY BUTTON */
+
+.apply-btn {
+    display: inline-block;
+    background-color: #8055B8;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.apply-btn:hover {
+    background-color: #5B3A8A;
+    color: white;
+}
+
+/* SAVE JOB BUTTON */
+
+.save-btn {
+    background-color: #8055B8;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.save-btn:hover {
+    background-color: #5B3A8A;
+    color: white;
+}
+
+/* BACK BUTTON */
+
+.back-btn {
+    display: inline-block;
+    background-color: white;
+    color: #5B3A8A;
+    padding: 12px 25px;
+    text-decoration: none;
+    border: 2px solid #8055B8;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background-color: #5B3A8A;
+    color: white;
+}
+
+/* APPLICATION LINK MESSAGE */
+
+.job-actions span {
+    color: #5B3A8A;
+    font-size: 14px;
+    font-weight: bold;
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <div class="nav-bar">
+
+        <div class="welcome">
+            <h2>Welcome {{ username }}!!!</h2>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'jobseeker_home' %}">Home</a>
+
+            <a href="{% url 'saved_jobs' %}">Saved Jobs</a>
+
+            <a href="{% url 'signout' %}" class="logout">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- JOB DETAILS -->
+
+    <div class="job-detail-container">
+
+        <h1>{{ job.job_title }}</h1>
+
+        {% if job.company_logo %}
+            <img src="{{ job.company_logo }}"
+                 alt="Company Logo"
+                 class="job-company-logo">
+        {% endif %}
+
+        <p>
+            <strong>Company:</strong>
+            {{ job.company_name }}
+        </p>
+
+        <p>
+            <strong>Job Role:</strong>
+            {{ job.job_role }}
+        </p>
+
+        <p>
+            <strong>Location:</strong>
+            {{ job.job_location }}
+        </p>
+
+        <p>
+            <strong>Employment Type:</strong>
+            {{ job.get_employement_type_display }}
+        </p>
+
+        <p>
+            <strong>Experience Required:</strong>
+            {{ job.experienced_required }}
+        </p>
+
+        <p>
+            <strong>Salary:</strong>
+            {{ job.salary }}
+        </p>
+
+        <p>
+            <strong>Required Skills:</strong>
+            {{ job.required_skills }}
+        </p>
+
+        <p>
+            <strong>Number of Openings:</strong>
+            {{ job.no_of_openings }}
+        </p>
+
+        <p>
+            <strong>Application Deadline:</strong>
+            {{ job.application_deadline|date:"d M Y" }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            <span class="job-status">
+                {{ job.get_job_status_display }}
+            </span>
+        </p>
+
+
+        <!-- JOB DESCRIPTION -->
+
+        <div class="job-description">
+
+            <h3>Job Description</h3>
+
+            <p>{{ job.job_description }}</p>
+
+        </div>
+
+
+        <!-- JOB ACTIONS -->
+
+        <div class="job-actions">
+
+            {% if job.apply_link %}
+
+                <a href="{{ job.apply_link }}"
+                   target="_blank"
+                   class="apply-btn">
+
+                    Apply Now
+
+                </a>
+
+            {% else %}
+
+                <span>Application link not available</span>
+
+            {% endif %}
+
+
+            <form action="{% url 'save_job' job.id %}"
+                  method="POST">
+
+                {% csrf_token %}
+
+                <button type="submit" class="save-btn">
+                    Save Job
+                </button>
+
+            </form>
+
+
+            <a href="{% url 'jobseeker_home' %}"
+               class="back-btn">
+
+                Back to Job Listings
+
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

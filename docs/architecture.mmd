@@ -1,0 +1,29 @@
+flowchart TB
+    Browser["Browser"]
+    Streamlit["HireNova Streamlit frontend<br/>:8501"]
+    Pages["app.py and pages/<br/>Landing, Sign in, Sign up"]
+    Common["streamlit_app/common.py<br/>configures Django and shares helpers"]
+    Django["HireNovaConnect Django server<br/>:8000"]
+    URLConfig["HireNovaConnect.urls<br/>includes delivery.urls"]
+    Views["delivery.views<br/>registration, job, and session flows"]
+    Models["delivery.models<br/>User, Job, SavedJob, AppliedJob"]
+    Templates["delivery/templates/delivery"]
+    Database[("HireNovaConnect/db.sqlite3<br/>SQLite")]
+    Handoff["One-time Django DB session<br/>username key, 60-second expiry"]
+
+    Browser --> Streamlit
+    Streamlit --> Pages
+    Pages --> Common
+    Common -->|Django ORM in Streamlit process| Models
+    Models --> Database
+
+    Browser -->|Django pages and forms| Django
+    Django --> URLConfig
+    URLConfig --> Views
+    Views --> Models
+    Views --> Templates
+
+    Common -->|creates handoff URL| Handoff
+    Handoff -->|link shown in Streamlit| Browser
+    Browser -->|GET Django handoff route| Django
+    Views -->|validates, consumes, and establishes login| Handoff

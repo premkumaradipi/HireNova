@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in | HireNova</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="auth-page">
+    <main class="card auth-card">
+        <div class="card-body">
+            <a class="brand" href="{% url 'home' %}" style="justify-content:center; margin-bottom:24px;">
+                <span class="brand-mark">HN</span>HireNova
+            </a>
+            <h1>Welcome back</h1>
+            <p class="subtitle">Sign in to your account</p>
+            <form action="{% url 'signin' %}" method="post">
+                {% csrf_token %}
+                <div>
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" autocomplete="username" required>
+                </div>
+                <div>
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password" required>
+                </div>
+                <div class="form-actions">
+                    <input type="reset" value="Clear">
+                    <input type="submit" value="Sign in">
+                </div>
+            </form>
+            <p class="auth-links">New to HireNova? <a href="{% url 'open_signup' %}">Create an account</a></p>
+        </div>
+    </main>
+</body>
+</html>

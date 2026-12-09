@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage jobs | HireNova</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="brand" href="{% url 'admin_home' %}"><span class="brand-mark">HN</span>HireNova</a>
+        <div class="nav-links">
+            <a class="button small" href="{% url 'open_add_job' %}">+ <span class="nav-label">Post job</span></a>
+            <a class="button small secondary" href="{% url 'signout' %}"><span class="nav-label">Sign out</span></a>
+        </div>
+    </nav>
+    <main class="page-shell">
+        <header class="page-header">
+            <div><p style="margin:0 0 6px;color:var(--accent);font-weight:700;">Job management</p><h1>All postings</h1><p>Review and maintain every opportunity.</p></div>
+        </header>
+        <div class="card table-wrap">
+            <table>
+                <thead><tr><th>Job</th><th>Company</th><th>Location</th><th>Type</th><th>Openings</th><th>Deadline</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                {% for j in job %}
+                    <tr>
+                        <td><strong>{{ j.job_title }}</strong><br><span style="color:var(--muted)">{{ j.job_role }}</span></td>
+                        <td>{% if j.company_logo %}<img class="company-logo" src="{{ j.company_logo }}" alt="{{ j.company_name }} logo">{% else %}{{ j.company_name }}{% endif %}</td>
+                        <td>{{ j.job_location }}</td>
+                        <td>{{ j.employement_type }}</td>
+                        <td>{{ j.no_of_openings }}</td>
+                        <td>{{ j.application_deadline|default:"Ongoing" }}</td>
+                        <td><span class="status {% if j.job_status == 'ACTIVE' %}active{% else %}inactive{% endif %}">{{ j.job_status }}</span></td>
+                        <td>
+                            <div class="table-actions">
+                                <a class="button small secondary" href="{% url 'open_update_job' j.id %}">Edit</a>
+                                <a class="button small secondary" href="{% url 'manage_job' j.id %}">Manage</a>
+                                <form method="post" action="{% url 'delete_job' j.id %}" onsubmit="return confirm('Delete this job?');">{% csrf_token %}<button class="small delete-btn" type="submit">Delete</button></form>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="8" style="text-align:center;padding:44px;color:var(--muted)">No jobs posted yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

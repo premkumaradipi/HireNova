@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete job | HireNova</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="auth-page">
+    <main class="card confirm-card">
+        <div class="card-body">
+            <div class="confirm-icon">!</div>
+            <h1>Delete job?</h1>
+            <p style="color:var(--muted)"><strong>{{ job.job_title }}</strong> at {{ job.company_name }} will be permanently removed.</p>
+            <form action="{% url 'delete_job' job.id %}" method="post" class="form-actions" style="justify-content:center">
+                {% csrf_token %}
+                <a class="button secondary" href="{% url 'show_job' %}">Cancel</a>
+                <button class="delete-btn" type="submit">Delete job</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>
