@@ -35,10 +35,10 @@ with left:
     )
 
 with right:
-    if st.button("Sign In →", use_container_width=True):
+    if st.button("Sign In →", width="stretch"):
         st.switch_page("pages/2_SignIn.py")
 
-    if st.button("Create Account →", use_container_width=True):
+    if st.button("Create Account →", width="stretch"):
         st.switch_page("pages/3_SignUp.py")
 
 st.markdown(

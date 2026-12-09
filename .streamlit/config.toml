@@ -1,0 +1,11 @@
+[theme]
+base = "light"
+primaryColor = "#405DE6"
+backgroundColor = "#F5F7FF"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#24366F"
+linkColor = "#314EC4"
+borderColor = "#DEE5F2"
+font = "sans-serif"
+baseRadius = "8px"
+buttonRadius = "8px"

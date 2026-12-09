@@ -2,6 +2,7 @@
 import streamlit as st
 from pathlib import Path
 import sys
+from django.db import DatabaseError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common import apply_styles, create_account
@@ -28,7 +29,7 @@ with st.form("signup_form"):
 
     submitted = st.form_submit_button(
         "Create Account",
-        use_container_width=True
+        width="stretch"
     )
 
 if submitted:
@@ -50,15 +51,15 @@ if submitted:
             else:
                 st.error(message)
 
-        except Exception:
+        except DatabaseError:
             st.error("Unable to create account. Please check your details and database.")
 
 st.markdown("</div>", unsafe_allow_html=True)
 
 st.write("")
 
-if st.button("Already have an account? Sign In", use_container_width=True):
+if st.button("Already have an account? Sign In", width="stretch"):
     st.switch_page("pages/2_SignIn.py")
 
-if st.button("← Back to Home", use_container_width=True):
+if st.button("← Back to Home", width="stretch"):
     st.switch_page("pages/1_Landing.py")
